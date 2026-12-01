@@ -27,8 +27,9 @@ You can also use **Code → Download ZIP** on this page.
 - Tested on live RouterOS 6.49 and 7.23.
 - **3.21.1:** runs on PHP 8.5 (the RouterOS API class no longer uses functions removed in PHP 8), and the dashboard no longer crashes on a wrong interface setting.
 - **3.21.2:** changing the language or theme no longer crashes on PHP 8, and saved settings, sessions and voucher templates show up right away instead of after a server restart.
+- **3.21.3:** the selling report no longer shows 0 on RouterOS v7. Sales written by older on-login scripts (owner `202-01`) or by RouterOS 7.24 (owner `*sys`) are counted by their date, and their owner is set back to the month. The dashboard now finds profiles that still use an old Mikhmon script and updates them in one click.
 
-> After upgrading, open each **User Profile** in Mikhmon and click **Save** once. This writes the new on-login script to your router.
+> After upgrading, open the **Dashboard**. If any profile still uses an old on-login script, Mikhmon lists it and updates it in one click. Profiles with your own extra commands are listed for you to check and save by hand.
 
 ## Features
 
@@ -86,8 +87,9 @@ Kamu juga bisa memakai **Code → Download ZIP** di halaman ini.
 - Sudah diuji langsung di RouterOS 6.49 dan 7.23.
 - **3.21.1:** jalan di PHP 8.5 (class API RouterOS tidak lagi memakai fungsi yang sudah dihapus di PHP 8), dan dashboard tidak lagi error kalau setting interface salah.
 - **3.21.2:** ganti bahasa atau tema tidak lagi error di PHP 8, dan setting, sesi dan template voucher yang disimpan langsung terpakai tanpa perlu restart server.
+- **3.21.3:** laporan penjualan tidak lagi 0 di RouterOS v7. Penjualan yang ditulis script on-login lama (owner `202-01`) atau oleh RouterOS 7.24 (owner `*sys`) dihitung dari tanggalnya, dan owner-nya dikembalikan ke bulannya. Dashboard sekarang menemukan profile yang masih memakai script Mikhmon lama dan memperbaruinya dengan satu klik.
 
-> Setelah update, buka setiap **User Profile** di Mikhmon lalu klik **Save** satu kali. Ini akan menulis script on-login yang baru ke router kamu.
+> Setelah update, buka **Dashboard**. Kalau masih ada profile yang memakai script on-login lama, Mikhmon menampilkannya dan memperbaruinya dengan satu klik. Profile yang berisi perintah tambahan buatanmu ditampilkan untuk kamu cek dan simpan sendiri.
 
 ### Fitur
 

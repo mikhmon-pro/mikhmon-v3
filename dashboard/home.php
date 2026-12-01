@@ -111,6 +111,8 @@ if (!isset($_SESSION["mikhmon"])) {
     }
   }*/
 }
+$profileUpgradeAuto = true;
+include(dirname(__FILE__) . '/../hotspot/profile-upgrade.php');
 ?>
     
 <div id="reloadHome">

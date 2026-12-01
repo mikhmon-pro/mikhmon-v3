@@ -205,3 +205,13 @@ $_delete_report = '
 		        <li>Disarankan untuk mengunduh '.$_user_log.' terlebih dahulu.</li>
 		      </ul>
 ';
+$_profile_upgrade_title = 'Perbarui script profile lama';
+$_profile_upgrade_intro = 'Profile ini masih memakai script Mikhmon lama yang salah membaca tanggal RouterOS 7. Penjualannya tersimpan di bulan yang salah, jadi Report menampilkan 0, dan voucher bisa tidak expired tepat waktu. Harga, masa aktif dan lock tiap profile tetap sama; hanya script-nya yang diganti.';
+$_profile_upgrade_submit = 'Perbarui sekarang ({n})';
+$_profile_upgrade_later = 'Nanti';
+$_profile_upgrade_bar = 'Ada profile yang memakai script Mikhmon lama ({n}).';
+$_profile_upgrade_review = 'Lihat';
+$_profile_upgrade_done = 'Profile diperbarui: {n}.';
+$_profile_upgrade_tag_script = 'Script lama';
+$_profile_upgrade_tag_monitor = 'Cek expired hilang atau lama';
+$_profile_upgrade_manual = 'Tidak diubah di sini karena berisi perintah tambahan atau setting yang tidak bisa dibaca Mikhmon. Buka satu per satu, cek, lalu simpan:';

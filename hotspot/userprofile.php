@@ -38,6 +38,8 @@ if (!isset($_SESSION["mikhmon"])) {
 	$countprofile = $API->comm("/ip/hotspot/user/profile/print", array(
 		"count-only" => "",
 	));
+	$profileUpgradeAuto = false;
+	include(dirname(__FILE__) . '/profile-upgrade.php');
 }
 ?>
 <div class="row">

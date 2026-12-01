@@ -206,3 +206,13 @@ $_delete_report = '
 		        <li>It is recommended to download '.$_user_log.' first. </li>
 		      </ul>
 ';
+$_profile_upgrade_title = 'Update old profile scripts';
+$_profile_upgrade_intro = 'These profiles still use an old Mikhmon script that reads the RouterOS 7 date wrong. Their sales are saved under the wrong month, so the Report shows 0, and vouchers may not expire on time. Updating keeps each profile\'s price, validity and lock; only the script changes.';
+$_profile_upgrade_submit = 'Update now ({n})';
+$_profile_upgrade_later = 'Later';
+$_profile_upgrade_bar = 'Some profiles use an old Mikhmon script ({n}).';
+$_profile_upgrade_review = 'Review';
+$_profile_upgrade_done = 'Profiles updated: {n}.';
+$_profile_upgrade_tag_script = 'Old script';
+$_profile_upgrade_tag_monitor = 'Expiry check missing or old';
+$_profile_upgrade_manual = 'Not changed here because they have extra commands or settings Mikhmon can\'t read. Open each one, check it and save it:';
