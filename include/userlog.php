@@ -21,6 +21,7 @@ error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
 	header("Location:../admin.php?id=login");
 } else {
+	require_once __DIR__ . '/../lib/sales_records.php';
 
 	$idhr = $_GET['idhr'];
 	$idbl = $_GET['idbl'];
@@ -39,9 +40,7 @@ if (!isset($_SESSION["mikhmon"])) {
 		$shd = "text";
 	} elseif (strlen($idbl) > "0") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$API->write('/system/script/print', false);
-			$API->write('?=owner=' . $idbl . '');
-			$ARRAY = $API->read();
+			$ARRAY = mikhmon_v3_month_sales_records($API, $idbl);
 			$API->disconnect();
 		}
 		$filedownload = $idbl;

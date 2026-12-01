@@ -35,6 +35,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
   // routeros api
   include_once('../lib/routeros_api.class.php');
+  require_once __DIR__ . '/../lib/sales_records.php';
   include_once('../lib/formatbytesbites.php');
   $API = new RouterosAPI();
   $API->debug = false;
@@ -81,10 +82,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			}
 		} elseif (strlen($idbl) > "0") {
 			if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-				$API->write('/system/script/print', false);
-				$API->write('?owner=' . $idbl . '', false);
-				$API->write('=.proplist=.id');
-				$ARREMD = $API->read();
+				$ARREMD = mikhmon_v3_month_sales_records($API, $idbl, '.id,name,owner,source');
 				for ($i = 0; $i < count($ARREMD); $i++) {
 					$API->write('/system/script/remove', false);
 					$API->write('=.id=' . $ARREMD[$i]['.id']);
@@ -116,9 +114,7 @@ if (!isset($_SESSION["mikhmon"])) {
 		$shd = "inline-block";
 	} elseif (strlen($idbl) > "0") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
-				"?owner" => "$idbl",
-			));
+			$getData = mikhmon_v3_month_sales_records($API, $idbl);
 			$TotalReg = count($getData);
 		}
 		$filedownload = $idbl;
@@ -136,9 +132,7 @@ if (!isset($_SESSION["mikhmon"])) {
 		$shd = "none";
 	} elseif (strlen($idbl) > "0" ) {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
-				"?owner" => "$idbl",
-			));
+			$getData = mikhmon_v3_month_sales_records($API, $idbl);
 			$TotalReg = count($getData);
 		}
 		$filedownload = $idbl;

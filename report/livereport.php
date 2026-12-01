@@ -37,6 +37,7 @@ include('../lang/'.$langid.'.php');
 
 // routeros api
   include_once('../lib/routeros_api.class.php');
+  require_once __DIR__ . '/../lib/sales_records.php';
   include_once('../lib/formatbytesbites.php');
   $API = new RouterosAPI();
   $API->debug = false;
@@ -69,9 +70,8 @@ include('../lang/'.$langid.'.php');
     ));
     $TotalRHr = count($getSRHr);
     $_SESSION[$session.'totalHr'] = $TotalRHr;*/
-    $getSRBl = $API->comm("/system/script/print", array(
-      "?owner" => "$idbl",
-    ));
+    $getSRBl = mikhmon_v3_month_sales_records($API, $idbl, '.id,name,owner,source');
+    $idhrISO = date("Y-m-d");
     $TotalRBl = count($getSRBl);
     $_SESSION[$session.'totalBl'] = $TotalRBl;
 /*
@@ -82,7 +82,8 @@ include('../lang/'.$langid.'.php');
     }*/
     foreach($getSRBl as $row){
     
-      if((explode("-|-", $row['name'])[0]) == $idhr){
+      $rowDate = strtolower(explode("-|-", $row['name'])[0]);
+      if($rowDate == $idhr || $rowDate == $idhrISO){
          $tHr += explode("-|-", $row['name'])[3];
          $TotalRHr += count((array)$row['source']); /*Modif line add (array) by github https://github.com/MasKawer*/
  
